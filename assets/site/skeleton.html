@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{课程名}} · {{副标题}}</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']],
+          processEscapes: true, tags: 'none' },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="assets/vendor/tex-svg.js"></script>
+</head>
+<body>
+<aside class="side">
+  <div class="brand">{{课程名}}</div>
+  <div class="navgroup">
+    <div class="glabel"><span class="dot tx"></span>{{分组名，如：精讲目录}}</div>
+    <a class="item" href="#s0"><span class="num">00</span><span>{{首节标题}}</span></a>
+    <a class="item" href="#s1"><span class="num">01</span><span>{{第二节标题}}</span></a>
+  </div>
+  <div class="sidefoot">{{考核形式}} · {{一句话定位}}<br>公式已渲染，可直接打印</div>
+</aside>
+
+<main class="main">
+  <div class="hero">
+    <div class="kicker">{{眉标，如：期末精讲 · 独立成册}}</div>
+    <h1>{{主标题}}</h1>
+    <p>{{两句话说明这门课的主线，不要写「这份资料怎么用」。}}</p>
+    <div class="meta"><div>考核形式<b>{{开卷/闭卷/随堂/报告/上机}}</b></div><div>分值构成<b>{{如 平时30% + 期末70%}}</b></div><div>题目形态<b>{{如 画框图 · 说作用 · 算相差}}</b></div></div>
+  </div>
+
+  <h2 id="s0">0 {{考核方式与题目形态}}</h2>
+  <div class="tw"><table>
+    <thead><tr><th style="width:112px">项目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><b>课程性质</b></td><td>{{…}}</td></tr>
+      <tr><td><b>成绩构成</b></td><td>{{…}}</td></tr>
+      <tr><td><b>题目形态</b></td><td>{{…}}</td></tr>
+      <tr><td><b>范围边界</b></td><td>{{…}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="s1">1 {{第一章标题}}</h2>
+  <h3>1.1 {{小节}}</h3>
+  <p>{{正文。行内公式 $x$，块级用 &lt;div class="fml"&gt;$$…$$&lt;/div&gt;。}}</p>
+
+  <!--
+  可用组件（样式来自 assets/css/style.css）：
+  卡片      <div class="card">…</div>
+  提示条    <div class="callout c-key|c-warn|c-tip"><div class="ct">◆ 标题</div><p>…</p></div>
+  公式块    <div class="fml">$$ … $$</div>
+  表格      <div class="tw"><table class="compact|pit">…</table></div>
+  图        <div class="fig"><svg viewBox="0 0 680 200">…</svg><div class="cap"><b>图 1-1</b> 图注</div></div>
+  例题      <div class="ex"><div class="ex-h"><span class="lv h|m|b">题</span>题干</div><div class="ex-b">…<details class="sol"><summary>展开解答</summary><div>…</div></details></div></div>
+  题卡      <div class="qa"><div class="qh"><span class="no">问 1</span>问题</div><div class="qb">…</div></div>
+  单行答    <div class="qline"><b>一句话答法：</b>…</div>
+  步骤      <ol class="steps"><li>…</li></ol>
+  -->
+
+  <div class="tail">公式使用本地渲染组件，离线双击即可打开；浏览器打印会自动展开折叠答案并隐藏导航。</div>
+</main>
+</body>
+</html>

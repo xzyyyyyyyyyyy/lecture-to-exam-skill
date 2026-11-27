@@ -1,0 +1,17 @@
+# 阶段一：抓取与转写
+playwright>=1.40      # 自动登录抓 Cookie（python -m playwright install chromium）
+requests>=2.31
+pyyaml>=6.0
+numpy>=1.24
+onnxruntime>=1.17
+faster-whisper>=1.0
+packaging>=23.0
+jinja2>=3.1
+imageio-ffmpeg>=0.4.9
+
+# 有 NVIDIA 显卡时（GPU 转写，速度快 5–8 倍）
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12
+
+# 阶段四：浏览器校验
+# npm i playwright@1.65.1 && npx playwright install chromium

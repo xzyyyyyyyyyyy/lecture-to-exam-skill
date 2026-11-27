@@ -1,0 +1,62 @@
+{
+  "term": "2026 秋季学期",
+  "updated": "2026-11-20",
+  "workdir": "C:/Users/you/OneDrive/Desktop/期末考前资料",
+  "source": {
+    "platform": "hubu",
+    "crawl_dir": "C:/Users/you/WorkBuddy/<session>/hubu",
+    "notes_subdir": "out/notes"
+  },
+  "courses": [
+    {
+      "name": "锁相技术",
+      "key": "04_锁相技术",
+      "assessment": "quiz",
+      "date": "2026-12-01",
+      "time": "上午",
+      "scope": "课堂提问 + 随堂练习，可带手写本子",
+      "deliverables": ["site", "cheatsheet", "pdf"],
+      "must_draw": ["基本结构框图", "相位模型图", "正弦鉴相特性", "相位差波形"]
+    },
+    {
+      "name": "微机原理与应用",
+      "key": "考试课/05_微机原理与应用",
+      "assessment": "exam-close",
+      "date": "2026-12-10",
+      "time": "",
+      "scope": "闭卷；控制字、地址译码、8255A/8253、七段实验程序",
+      "deliverables": ["site", "cheatsheet"],
+      "must_draw": ["8253 方式时序", "8255A 方式控制字位图", "译码电路"]
+    },
+    {
+      "name": "微波技术基础",
+      "key": "考试课/02_微波技术基础",
+      "assessment": "exam-open",
+      "date": "2026-12-18",
+      "time": "",
+      "scope": "开卷；传输线、圆图、匹配、波导、网络",
+      "deliverables": ["site", "cheatsheet", "pdf"],
+      "must_draw": ["Smith 圆图读数", "单支节匹配结构", "λ/4 变换器"]
+    },
+    {
+      "name": "通信原理",
+      "key": "考试课/01_通信原理",
+      "assessment": "exam-open",
+      "date": "2026-12-23",
+      "time": "",
+      "scope": "开卷，第 1–7 章；教材「先进的调制」一章不在范围",
+      "deliverables": ["site", "cheatsheet", "pdf"],
+      "must_draw": ["系统框图", "2ASK/2FSK/2PSK 波形", "星座图", "PCM 帧结构"]
+    },
+    {
+      "name": "习近平新时代中国特色社会主义思想概论",
+      "key": "考试课/06_习近平新时代中国特色社会主义思想概论",
+      "assessment": "exam-close",
+      "date": null,
+      "time": "",
+      "scope": "闭卷；以教材为本，考规范表述",
+      "deliverables": ["site"],
+      "must_draw": []
+    }
+  ]
+}

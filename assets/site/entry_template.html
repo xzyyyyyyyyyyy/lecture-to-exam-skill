@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root{--ink:#12232e;--ink2:#33475b;--ink3:#6b7f92;--line:#e2e8ef;--bg:#f6f8fa;--brand:#1a4d7a;--shadow:0 1px 2px rgba(16,40,64,.04),0 6px 18px rgba(16,40,64,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 24px 80px}
+.hero{background:linear-gradient(135deg,#0f2f4d 0%,#1a4d7a 55%,#25638f 100%);color:#fff;border-radius:18px;padding:38px 40px;box-shadow:0 10px 40px rgba(16,40,64,.12);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
+.kicker{font-size:12px;letter-spacing:.2em;color:#8fc0e0;font-weight:700;position:relative}
+h1{font-size:31px;margin:8px 0 10px;position:relative}
+.hero p{color:#cfe1ef;max-width:780px;margin:0;position:relative}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.grid .card:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.grid .card:last-child{grid-column:auto}.wrap{padding:24px 14px 60px}.hero{padding:26px 22px}}
+a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:.18s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,40,64,.1);border-color:#cfdcea}
+.no{display:inline-block;font:700 12px/1 Consolas,monospace;color:#fff;background:var(--brand);padding:5px 8px;border-radius:6px;margin-bottom:10px}
+.card h2{font-size:19px;margin:0 0 4px}
+.form{font-size:12px;font-weight:700;color:var(--brand);background:#eaf2f9;border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:8px;margin-left:6px}
+.form.solo{margin-left:0}
+.desc{font-size:13.5px;color:var(--ink3);line-height:1.7;margin:0}
+.grid .card:last-child .desc{max-width:860px}
+.cd{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--brand);background:#eef4fa;border-radius:99px;padding:3px 10px}
+.cd.hot{color:#b3261e;background:#fdecea}
+.cd.done{color:#5b6b63;background:#eef1ef}
+.tail{margin-top:30px;font-size:13px;color:var(--ink3);border-top:1px solid var(--line);padding-top:16px}
+@media print{
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .hero{box-shadow:none;border-radius:0;background:#1a4d7a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .grid{gap:8pt}
+  a.card{box-shadow:none;break-inside:avoid}
+  .tail{border-top:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">{{KICKER}}</div>
+    <h1>{{H1}}</h1>
+    <p>{{LEDE}}</p>
+  </div>
+
+  <div class="grid">
+{{CARDS}}
+  </div>
+
+  <div class="tail">公式使用本地渲染组件，离线双击即可打开；浏览器打印会自动展开所有折叠答案并隐藏导航，适合直接印成纸质资料。倒计时按打开当天的日期自动计算。</div>
+</div>
+
+<script>
+(function () {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  document.querySelectorAll('.cd[data-d]').forEach(function (el) {
+    var d = new Date(el.getAttribute('data-d') + 'T00:00:00');
+    var n = Math.round((d - today) / 86400000);
+    if (n > 0) { el.textContent = '还有 ' + n + ' 天'; el.className = 'cd' + (n <= 7 ? ' hot' : ''); }
+    else if (n === 0) { el.textContent = '今天'; el.className = 'cd hot'; }
+    else { el.textContent = '已过'; el.className = 'cd done'; }
+  });
+})();
+</script>
+</body>
+</html>
