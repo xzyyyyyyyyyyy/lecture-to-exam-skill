@@ -29,38 +29,78 @@
 
 每个阶段都有验收标准，上一阶段不过不进入下一阶段。
 
-## 快速开始
+## 怎么用：跟 AI 说一句话
+
+这个仓库是一个 **Agent Skill**，不是给人照着敲的脚本集。装好之后你不需要记任何命令——说一句人话，AI 自己会跑完整条流水线。
+
+### 1. 装上（只做一次）
+
+到 [Releases](../../releases/latest) 下载 zip，解压，把 `lecture-to-exam-kit/` 整个目录放进：
+
+- WorkBuddy：`~/.workbuddy/skills/`
+- 只想给某个项目用：`<项目>/.workbuddy/skills/`
+
+重开一个会话，它就会被识别。
+
+### 2. 说一句话
+
+照自己的话说就行，例如：
+
+> 把锁相技术的录播整理成能带进考场的速查册
+
+> 帮我把这学期的课都做一遍，锁相 12/1 随堂、微机 12/10 闭卷、微波 12/18 开卷、通信 12/23 开卷
+
+> 我手上已经有逐字稿了，帮我按考点整理成能打印的版本
+
+### 3. 你会被问三件事
+
+AI 不会闷头乱跑。它先确认：
+
+1. **哪几门课**（会先拉一次课程清单让你勾，不凭猜）
+2. **每门怎么考**——开卷 / 闭卷 / 随堂 / 报告 / 上机
+3. **要不要 A4 打印版 PDF**
+
+这三个答案决定后面写什么，所以它会等你说完才动手。
+
+### 4. 你只需要露面两次
+
+- **登录时**：它弹出一个浏览器窗口，你输学号和密码（脚本不接触、不保存），登录后点两下入口，窗口自己关掉
+- **验收时**：看一眼生成的页面和 PDF 对不对
+
+中间那些下载、抽帧、转写、提炼、排版、校验、导 PDF，都是它在跑，不需要你守着。
+
+---
+
+## 想自己动手？
+
+命令都写在 `references/` 里，AI 实际执行的就是这些。排障或想接进自己的流水线时看：
 
 ```bash
-# 1. 依赖
 pip install -r scripts/requirements.txt
 python -m playwright install chromium
 
-# 2. 铺工作目录
-mkdir -p ~/hubu && cd ~/hubu
-cp <repo>/scripts/*.py <repo>/scripts/*.bat .
-
-# 3. 登录：会弹出浏览器，你在里面登录，脚本自己取 Cookie
+# 登录（会弹出浏览器，用户在里面登录）
 python login_capture.py --workdir .
 
-# 4. 拉课程清单，确认能看到自己这学期的课
+# 抓取与转写
 python hubu_export.py courses
-```
+python hubu_export.py videos --append
+python hubu_parallel.py --all --prep 3 --asr 2
+python audio_health.py audit
 
-后面就是 `videos --append`、`hubu_parallel.py --all`、`audio_health.py audit`，见 `references/stage1-capture.md`。
-
-整理阶段：
-
-```bash
+# 成稿与验收
 python scripts/bootstrap_workspace.py --workdir <资料目录> --config exams.json
 python scripts/validate_sites.py --workdir <资料目录>
-node scripts/qa/check.js <页面...>
 node scripts/qa/export_pdf.js <速查册.html> <输出.pdf>
 ```
 
-## 关于登录（这一块最容易被卡住）
+完整说明见 `references/stage1-capture.md` 到 `stage4-qa.md`。
 
-平台是三级跳，直接打开业务系统的登录页拿不到可用会话：
+## 登录那一步在做什么
+
+你不需要懂，但知道大概会安心一点：脚本弹出的窗口是真的浏览器，账号密码直接进学校的认证页，不经过脚本。
+
+平台是三级跳，直接打开业务系统的登录页是拿不到可用会话的：
 
 ```
 sso.hubu.edu.cn/lyuapServer/login?service=https://one.hubu.edu.cn/shiro-cas
@@ -71,8 +111,6 @@ sso.hubu.edu.cn/lyuapServer/login?service=https://one.hubu.edu.cn/shiro-cas
 ```
 
 `login_capture.py` 打开第一行地址，后面三步由用户在窗口里点。脚本轮询所有域下的 `course_token` 候选，逐个调课程接口校验，**通了才落盘**——不靠 URL 也不靠 cookie 是否存在判断，因为同名过期 cookie 会骗人。
-
-账号密码由用户自己输入，脚本不接触、不保存。
 
 ## 五种考核形态，五种写法
 
@@ -90,6 +128,7 @@ sso.hubu.edu.cn/lyuapServer/login?service=https://one.hubu.edu.cn/shiro-cas
 
 ```
 SKILL.md                    技能主文件：五阶段流程与分步交互设计
+AGENTS.md                   给其它 AI 助手的入口说明（Claude Code、Cursor 等）
 references/
   stage1-capture.md         抓取：登录、清单、流水线、音频体检
   stage2-distill.md         提炼：定位口径、并行派子代理、digest 模板
@@ -102,7 +141,7 @@ scripts/                    抓取 5 个 + 校验导出 5 个 + 工作区生成
 assets/                     站点 CSS、页面骨架、入口页模板、本地公式组件
 ```
 
-`SKILL.md` 可以直接作为 Agent Skill 装入（放 `~/.workbuddy/skills/` 或 `.workbuddy/skills/`），也可以当普通文档读。
+`SKILL.md` 是给 AI 的执行指令，人也可以当文档读；带 `AGENTS.md` 是为了让 WorkBuddy 之外的助手（Claude Code、Cursor 等）一进仓库就知道从哪开始。
 
 ## 已知边界
 
