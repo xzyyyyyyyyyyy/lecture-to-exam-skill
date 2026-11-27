@@ -124,8 +124,4 @@ assets/                     站点 CSS、页面骨架、入口页模板、本地
 
 代码以 MIT 许可发布，见 `LICENSE`。
 
-随仓库分发的第三方组件：
-
-- `assets/site/vendor/tex-svg.js` —— [MathJax](https://www.mathjax.org/) 的 SVG 构建产物，Apache License 2.0
-- `assets/site/style.css` —— 本项目原创，随 MIT 发布
-- 抓取与校验脚本依赖 [Playwright](https://playwright.dev/)（Apache License 2.0）、[faster-whisper](https://github.com/SYSTRAN/faster-whisper)（MIT），均未随仓库分发
+随仓库分发的第三方组件（MathJax 构建产物）与运行时依赖清单见 `THIRD-PARTY-NOTICES.md`。
